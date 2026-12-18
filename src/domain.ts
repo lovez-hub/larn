@@ -13,9 +13,9 @@ export type Sort = (typeof sorts)[number]
 export type Provider = (typeof providers)[number]
 
 export const identifier = z.string().regex(/^[a-zA-Z0-9-]{1,64}$/)
-const user = z.object({ id: identifier, email: z.email().max(254) })
-const profile = z.object({ userId: identifier, name: z.string().trim().min(1).max(60) })
-const project = z.object({
+export const user = z.object({ id: identifier, email: z.email().max(254) })
+export const profile = z.object({ userId: identifier, name: z.string().trim().min(1).max(60) })
+export const project = z.object({
   id: identifier,
   name: z.string().trim().min(1),
   color: z.enum(['purple', 'green', 'orange']),
@@ -54,14 +54,14 @@ export const taskFields = z
   })
 
 export type TaskFields = z.infer<typeof taskFields>
-const task = taskFields.safeExtend({ id: identifier, version: z.int().positive() })
-export type Task = z.infer<typeof task>
+export const taskSchema = taskFields.safeExtend({ id: identifier, version: z.int().positive() })
+export type Task = z.infer<typeof taskSchema>
 export const workspaceSchema = z
   .object({
     user,
     profile,
     projects: z.array(project),
-    tasks: z.array(task),
+    tasks: z.array(taskSchema),
     today: plannerDay,
   })
   .refine(({ user, profile, projects, tasks }) => {

@@ -4,7 +4,17 @@ import { apiUrl, wsUrl } from '../api'
 import { identifier, taskFields, type Workspace } from '../domain'
 import { authHandlers } from './auth'
 import { today, type Database } from './fixtures'
-import { currentUser, dataKey, empty, error, read, save, sessionKey, transaction } from './store'
+import {
+  currentUser,
+  dataKey,
+  empty,
+  error,
+  read,
+  recover,
+  save,
+  sessionKey,
+  transaction,
+} from './store'
 
 const events = ws.link(wsUrl)
 const changes = new EventTarget()
@@ -97,6 +107,7 @@ async function changeTask(request: Request, id: string) {
 const tasks = apiUrl + '/tasks/:id'
 const worker = setupWorker(
   ...authHandlers,
+  http.post(apiUrl + '/mock/recover', recover),
   workspace,
   socket,
   http.put(tasks, ({ request, params }) => changeTask(request, String(params.id))),

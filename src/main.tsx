@@ -15,6 +15,17 @@ const root = createRoot(document.body)
 async function start() {
   checkConfig()
   if ((import.meta.env.VITE_DATA_MODE ?? 'mock') === 'mock') {
+    try {
+      localStorage.getItem('larn.mock.v1')
+      sessionStorage.getItem('larn.mock.failOnce')
+    } catch {
+      root.render(
+        <LanguageProvider>
+          <StartupError storage />
+        </LanguageProvider>,
+      )
+      return
+    }
     const { startMocks } = await import('./mocks/browser')
     await startMocks()
   }
@@ -39,13 +50,13 @@ async function start() {
   )
 }
 
-function StartupError() {
+function StartupError({ storage = false }: { storage?: boolean }) {
   const { t, locale } = useLang()
   return (
     <main lang={locale}>
       <title>Larn</title>
       <h1>Larn</h1>
-      <p role="alert">{t.startup}</p>
+      <p role="alert">{storage ? t.errors.storage : t.startup}</p>
       <button type="button" onClick={() => location.reload()}>
         {t.retry}
       </button>

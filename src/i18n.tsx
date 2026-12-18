@@ -124,7 +124,11 @@ const ru = {
   demo: 'Учебный режим. Вход через провайдеров имитируется. Используйте тестовые данные.',
   callback: 'Завершаем вход…',
   boardLabel: 'Доска проекта',
+  recover: 'Сохранить копию и восстановить',
   errors: {
+    corrupt: 'Данные планера повреждены. Можно сохранить их копию в браузере и вернуться к демо-данным.',
+    storage:
+      'Нет доступа к хранилищу браузера или закончилось место. Проверьте настройки и повторите попытку.',
     network: 'Не удалось получить ответ сервера. Попробуйте ещё раз.',
     malformed: 'Сервер вернул некорректные данные. Попробуйте ещё раз.',
     invalid: 'Проверьте заполненные поля.',
@@ -254,8 +258,12 @@ const en: typeof ru = {
   demo: 'Practice mode. Provider sign-in is simulated. Use test details only.',
   callback: 'Signing you in…',
   boardLabel: 'Project board',
+  recover: 'Back up and restore demo',
+
   errors: {
     network: 'The server did not respond. Please try again.',
+    corrupt: 'Planner data is damaged. You can save a local copy and restore the demo.',
+    storage: 'Browser storage is unavailable or full. Check your settings and try again.',
     malformed: 'The server returned invalid data. Please try again.',
     invalid: 'Check the form fields.',
     duplicate: 'This email is already registered.',
@@ -271,13 +279,21 @@ const en: typeof ru = {
 type Language = { locale: Locale; switchLanguage: () => void }
 const LanguageContext = createContext<Language | null>(null)
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>(() =>
-    localStorage.getItem('larn.locale') === 'en' ? 'en' : 'ru',
-  )
+  const [locale, setLocale] = useState<Locale>(() => {
+    try {
+      return localStorage.getItem('larn.locale') === 'en' ? 'en' : 'ru'
+    } catch {
+      return 'ru'
+    }
+  })
   function switchLanguage() {
     const next = locale === 'ru' ? 'en' : 'ru'
-    localStorage.setItem('larn.locale', next)
     setLocale(next)
+    try {
+      localStorage.setItem('larn.locale', next)
+    } catch {
+      return
+    }
   }
   return (
     <LanguageContext.Provider value={{ locale, switchLanguage }}>{children}</LanguageContext.Provider>

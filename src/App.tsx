@@ -3,7 +3,7 @@ import { useDidUpdate, useDisclosure, useFocusReturn, useHotkeys } from '@mantin
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useParams, useNavigate } from 'react-router-dom'
-import { api, ApiError } from './api'
+import { api, ApiError, isMock } from './api'
 import {
   active,
   indexWorkspace,
@@ -263,6 +263,13 @@ function WorkspacePage({ view }: { view: View }) {
     gcTime: 0,
     refetchOnWindowFocus: false,
   })
+  const recovery = useMutation({
+    mutationFn: api.recover,
+    onSuccess: async () => {
+      await query.refetch()
+    },
+  })
+  const canRecover = isMock && query.error instanceof ApiError && query.error.code === 'corrupt'
   if (query.error instanceof ApiError && query.error.status === 401)
     return <Navigate to="/login" replace />
   if (!query.data)
@@ -277,8 +284,21 @@ function WorkspacePage({ view }: { view: View }) {
           </>
         ) : (
           <>
-            <p role="alert">{errorText(query.error)}</p>
-            <Button onClick={() => void query.refetch()}>{t.retry}</Button>
+            <p role="alert">{errorText(recovery.error ?? query.error)}</p>
+            {canRecover && (
+              <Button loading={recovery.isPending} onClick={() => recovery.mutate()}>
+                {t.recover}
+              </Button>
+            )}
+            <Button
+              disabled={recovery.isPending}
+              onClick={() => {
+                recovery.reset()
+                void query.refetch()
+              }}
+            >
+              {t.retry}
+            </Button>
             <Link to="/login">{t.login}</Link>
           </>
         )}

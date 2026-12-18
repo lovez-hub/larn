@@ -1,4 +1,4 @@
-import { workspaceSchema, type Provider, type Task, type TaskFields } from './domain'
+import { taskSchema, workspaceSchema, type Provider, type Task, type TaskFields } from './domain'
 
 const mode = import.meta.env.VITE_DATA_MODE ?? 'mock'
 export const isMock = mode === 'mock'
@@ -46,8 +46,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const problem = await response.json().catch(() => null)
     throw new ApiError(response.status, problem?.code ?? 'network')
   }
+  if (init.method === 'DELETE' && response.status !== 204) throw new ApiError(502, 'malformed')
   if (response.status === 204) return undefined as T
-  return response.json()
+  return response.json().catch(() => {
+    throw new ApiError(502, 'malformed')
+  })
 }
 
 const post = <T = void>(path: string, data: unknown) =>
@@ -64,6 +67,7 @@ export const api = {
     if (!parsed.success) throw new ApiError(502, 'malformed')
     return parsed.data
   },
+  recover: () => post('/mock/recover', {}),
   login: (email: string, password: string) => post('/auth/login', { email, password }),
   register: (name: string, email: string, password: string) =>
     post('/auth/register', { name, email, password }),
@@ -73,8 +77,8 @@ export const api = {
       redirectUri: location.origin + '/auth/callback',
     }),
   callback: (code: string, state: string) => post('/auth/oauth/callback', { code, state }),
-  save: (userId: string, id: string, fields: TaskFields, version?: number) =>
-    request<Task>('/tasks/' + encodeURIComponent(id), {
+  save: async (userId: string, id: string, fields: TaskFields, version?: number) => {
+    const data = await request<unknown>('/tasks/' + encodeURIComponent(id), {
       method: 'PUT',
       body: JSON.stringify(fields),
       headers: {
@@ -82,7 +86,12 @@ export const api = {
         'X-User-Id': userId,
         ...(version ? { 'If-Match': '"' + version + '"' } : { 'If-None-Match': '*' }),
       },
-    }),
+    })
+    const parsed = taskSchema.safeParse(data)
+    if (!parsed.success || parsed.data.id !== id || parsed.data.version <= (version ?? 0))
+      throw new ApiError(502, 'malformed')
+    return parsed.data
+  },
   remove: (userId: string, task: Task) =>
     request<void>('/tasks/' + encodeURIComponent(task.id), {
       method: 'DELETE',
