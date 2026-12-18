@@ -1,0 +1,129 @@
+.week,
+.board {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-radius: var(--s7);
+}
+.week button,
+.board > button:last-of-type {
+  cursor: grab;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+  line-height: var(--leading-calendar);
+  font-weight: var(--medium);
+}
+.week button:active,
+.board > button:last-of-type:active {
+  cursor: grabbing;
+}
+.week button {
+  display: block;
+  background: var(--week-fill);
+  border: var(--s1) solid var(--week-border);
+  letter-spacing: var(--tracking-event);
+  border-radius: inherit;
+  padding: var(--s7) var(--s8);
+  font-size: var(--text-13);
+}
+.week button:hover {
+  box-shadow: inset 0 0 0 var(--s1) var(--dot);
+}
+.week button > span:first-child,
+.week small,
+.week button > span > span,
+.board > span {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+.week button > span:first-child {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: var(--text-10);
+  line-height: var(--leading-calendar);
+  color: var(--week-meta);
+  letter-spacing: var(--tracking-body);
+  font-weight: var(--regular);
+  margin-bottom: var(--s4);
+}
+.week button > span > span {
+  font-weight: var(--medium);
+  gap: var(--s5);
+}
+.week small {
+  font-size: var(--text-10);
+  gap: var(--s2);
+}
+.week svg {
+  height: var(--s11);
+  width: var(--s11);
+}
+.week button > span > span::before {
+  content: '';
+  width: var(--s6);
+  height: var(--s6);
+  background: var(--dot);
+  border-radius: var(--rounded);
+}
+.week[data-done='true'] button > span:last-child {
+  text-decoration: line-through;
+  color: var(--week-done);
+}
+.board {
+  display: grid;
+  box-shadow: var(--card-shadow);
+  grid-template-columns: var(--s24) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s7) var(--s3);
+  padding: var(--s11) var(--s10) var(--s13);
+  background: var(--surface);
+  border: var(--stroke);
+  font-size: var(--text-14);
+}
+.board:hover {
+  border-color: var(--outline);
+}
+.board > span {
+  grid-column: 1/-1;
+  font-size: var(--text-11);
+  line-height: var(--leading-card);
+  color: var(--secondary);
+}
+.board > span:first-child [data-priority] {
+  width: var(--s14);
+  height: var(--s14);
+  margin-right: var(--s1);
+}
+.board [data-priority='high'] {
+  color: var(--muted);
+}
+.board > span:last-child svg {
+  width: var(--s13);
+  height: var(--s13);
+}
+.board > button:first-of-type {
+  min-width: var(--s27);
+  min-height: var(--s25);
+  margin: calc(-1 * var(--s3)) 0 calc(-1 * var(--s3)) calc(-1 * var(--s2));
+}
+.board > button:last-of-type {
+  line-height: var(--leading-board);
+}
+@media (max-width: 48em) {
+  .board {
+    grid-template-columns: var(--s40) minmax(0, 1fr);
+  }
+  .board > button:first-of-type {
+    min-height: var(--target);
+    min-width: var(--target);
+  }
+  .week button {
+    min-height: var(--target);
+    padding: var(--s10);
+  }
+  .week button > span:first-child,
+  .week small {
+    font-size: var(--text-11);
+  }
+}

@@ -1,0 +1,65 @@
+.page {
+  min-height: var(--page-height);
+  background: var(--rail);
+  padding: var(--s24) var(--gutter);
+}
+.page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.page main {
+  width: min(100%, var(--s420));
+  margin: var(--auth-margin) auto;
+  background: var(--surface);
+  border: var(--stroke);
+  border-radius: var(--card-radius);
+  padding: var(--auth-padding);
+  box-shadow: var(--card-shadow);
+}
+.page main,
+.providers,
+.page form,
+.page fieldset {
+  display: grid;
+  gap: var(--s16);
+}
+.page main h1 {
+  font-size: var(--text-32);
+}
+.page main p,
+.page main > span {
+  color: var(--muted);
+  font-size: var(--text-13);
+  line-height: var(--leading-form);
+}
+.page main p[role='alert'] {
+  color: var(--error);
+}
+.providers {
+  gap: var(--s8);
+}
+.page main > span {
+  display: flex;
+  align-items: center;
+  gap: var(--s10);
+}
+.page main > span::before,
+.page main > span::after {
+  content: '';
+  height: var(--s1);
+  flex: 1;
+  background: var(--line);
+}
+.page main button {
+  min-height: var(--target);
+}
+.page footer {
+  text-align: center;
+}
+.page main a {
+  color: var(--accent-dark);
+}
+.page main a:hover {
+  text-decoration: underline;
+}

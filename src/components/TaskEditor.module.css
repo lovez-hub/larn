@@ -1,0 +1,263 @@
+.overlay {
+  background: var(--editor-overlay);
+  backdrop-filter: blur(var(--s1));
+}
+.body {
+  padding: 0;
+}
+.dialog {
+  --line: var(--editor-line);
+  color: var(--editor-ink);
+  border-radius: var(--s15);
+  box-shadow: var(--dialog-shadow);
+  border: var(--stroke);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s12);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+  border-bottom: var(--stroke);
+  min-height: var(--s71);
+  padding: var(--s19) var(--s24) var(--s15);
+}
+.header button {
+  width: var(--s34);
+  height: var(--s34);
+  color: var(--nav-text);
+  border-radius: var(--s7);
+}
+.header button svg {
+  width: var(--s16);
+  height: var(--s16);
+}
+.title {
+  font-size: var(--text-24);
+  line-height: var(--leading-dialog);
+  letter-spacing: var(--tracking-dialog);
+  font-weight: var(--heading-weight);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s17) var(--s14);
+  padding: var(--s21) var(--s24) var(--s22);
+}
+.fields label,
+.schedule > div {
+  display: grid;
+  align-content: start;
+  gap: var(--s6);
+  min-width: 0;
+  color: var(--field-label);
+  font-size: var(--text-13);
+  font-weight: var(--medium);
+  line-height: var(--leading-form);
+}
+.fields input:not([type='checkbox']),
+.fields select,
+.fields textarea {
+  min-width: 0;
+  width: 100%;
+  border: var(--s1) solid var(--field-line);
+  color: var(--editor-ink);
+  font-weight: var(--regular);
+  background: var(--surface);
+  border-radius: var(--s7);
+  min-height: var(--s40);
+  padding: var(--s8) var(--s10);
+  font-size: var(--text-14);
+  line-height: var(--leading-form);
+}
+.fields :is(input, textarea)::placeholder {
+  color: var(--field-hint);
+}
+.fields input:is([type='date'], [type='time']) {
+  min-height: var(--field-height);
+}
+.choice {
+  position: relative;
+}
+.choice svg {
+  position: absolute;
+  bottom: var(--s13);
+  right: var(--s10);
+  width: var(--s14);
+  height: var(--s14);
+  transform: rotate(90deg);
+  pointer-events: none;
+  color: var(--editor-ink);
+}
+.fields select {
+  appearance: none;
+  padding-right: var(--s32);
+  cursor: pointer;
+}
+@media (forced-colors: active) {
+  .fields select {
+    appearance: auto;
+  }
+  .choice svg {
+    display: none;
+  }
+}
+.fields input[type='text'] {
+  min-height: var(--s44);
+  font-size: var(--text-16);
+}
+.fields textarea {
+  min-height: var(--s79);
+  resize: vertical;
+}
+.fields input:disabled {
+  opacity: 1;
+  color: var(--muted);
+  background: var(--field-disabled);
+}
+.fields :is(input, textarea, select):hover:not(:disabled) {
+  border-color: var(--outline);
+}
+.fields :is(input, textarea, select):focus {
+  border-color: var(--editor-accent);
+  outline: var(--s2) solid var(--field-glow);
+  outline-offset: 0;
+}
+.wide,
+.deadline,
+.schedule {
+  grid-column: 1/-1;
+}
+.schedule {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  gap: var(--s12);
+}
+.deadline {
+  width: calc(50% - var(--s6));
+}
+.date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.date button {
+  font-size: var(--text-12);
+  color: var(--accent-dark);
+}
+.date button:hover,
+.delete:hover {
+  text-decoration: underline;
+}
+.fields input[type='checkbox']:focus-visible {
+  outline: var(--outline-ring);
+  outline-offset: var(--s2);
+}
+.fields .check {
+  font-size: var(--text-14);
+  font-weight: var(--regular);
+  color: var(--editor-ink);
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  align-self: end;
+  min-height: var(--s40);
+  cursor: pointer;
+}
+.check input {
+  width: var(--s16);
+  height: var(--s16);
+  margin: 0;
+  accent-color: var(--accent);
+}
+.actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  border-top: var(--stroke);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s8);
+  min-height: var(--s67);
+  padding: var(--s14) var(--s24);
+}
+.actions button {
+  font-size: var(--text-14);
+  font-weight: var(--medium);
+  min-height: var(--editor-button-height);
+  padding-inline: var(--s15);
+  border-radius: var(--s7);
+}
+.actions button[type='button']:not(.delete):not(:hover) {
+  color: var(--editor-ink);
+  border-color: var(--editor-line);
+}
+.actions button[type='submit']:not(:hover):not([data-delete='true']) {
+  background: var(--editor-accent);
+}
+.delete {
+  color: var(--error);
+  margin-right: auto;
+}
+.confirm,
+.error {
+  padding: var(--s18) var(--s24);
+  line-height: var(--leading-long);
+  overflow-wrap: anywhere;
+}
+.error {
+  padding-top: 0;
+}
+@media (max-width: 34em) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--s16);
+    gap: var(--s14);
+  }
+  .deadline {
+    width: auto;
+  }
+  .header,
+  .actions {
+    padding: var(--s12) var(--s16);
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .actions button,
+  .fields .check {
+    min-height: var(--target);
+  }
+  .actions button {
+    padding-inline: var(--s6);
+  }
+  .actions .delete {
+    padding-inline: 0;
+  }
+  .schedule {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .schedule > div {
+    grid-column: 1/-1;
+  }
+  .fields input:not([type='checkbox']),
+  .fields select,
+  .fields textarea {
+    min-height: var(--target);
+    font-size: var(--text-16);
+    padding: var(--s8) var(--s6);
+  }
+  .fields select {
+    padding-right: var(--s30);
+  }
+  .choice svg {
+    bottom: var(--s15);
+  }
+  .fields textarea {
+    min-height: var(--s75);
+  }
+}

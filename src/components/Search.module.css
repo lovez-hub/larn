@@ -1,0 +1,94 @@
+.overlay {
+  background: var(--search-overlay);
+}
+.dialog {
+  border-radius: var(--card-radius);
+  box-shadow:
+    var(--search-shadow),
+    inset 0 0 0 var(--s1) var(--line);
+}
+.body {
+  padding: var(--s18);
+}
+.search,
+.search button,
+.results button {
+  display: flex;
+  align-items: center;
+  gap: var(--s9);
+}
+.search {
+  border-bottom: var(--stroke);
+  padding: 0 0 var(--s12);
+  margin-bottom: var(--s8);
+}
+.search > svg {
+  width: var(--s18);
+  height: var(--s18);
+  color: var(--ink);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: var(--s8);
+  height: var(--s34);
+  font-size: var(--text-15);
+  border-radius: 0;
+}
+.search input:focus {
+  outline: var(--s3) solid var(--search-ring);
+  outline-offset: var(--s3);
+}
+.search button {
+  justify-content: center;
+  color: var(--secondary);
+  width: var(--s28);
+  height: var(--s28);
+  border-radius: var(--s6);
+}
+.results {
+  margin-inline: calc(-1 * var(--s4));
+  max-height: var(--results-height);
+  overflow-y: auto;
+}
+.results button {
+  width: 100%;
+  min-height: var(--s36);
+  padding: var(--s8);
+  gap: var(--s10);
+  text-align: left;
+  border-radius: var(--s6);
+  font-size: var(--text-13);
+  overflow-wrap: anywhere;
+}
+.results button::before {
+  content: '';
+  background: var(--dot);
+  width: var(--s7);
+  height: var(--s7);
+  border-radius: var(--rounded);
+  flex-shrink: 0;
+}
+.search button:hover,
+.results button:hover {
+  background: var(--rail);
+}
+.results button:focus-visible {
+  outline-offset: calc(-1 * var(--s3));
+}
+.results small {
+  font-size: var(--text-11);
+  letter-spacing: var(--tracking-result);
+  color: var(--muted);
+  margin-left: auto;
+}
+@media (max-width: 48em) {
+  .results button,
+  .search button {
+    min-height: var(--target);
+  }
+  .search input {
+    font-size: var(--text-16);
+  }
+}

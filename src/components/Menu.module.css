@@ -1,0 +1,57 @@
+.dropdown {
+  padding: var(--s5);
+  border: var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--drop-shadow);
+}
+.label {
+  color: var(--secondary);
+  font-size: var(--text-12);
+  overflow-wrap: anywhere;
+}
+.item {
+  padding: var(--s5) var(--s9);
+  min-height: var(--s34);
+  color: var(--ink);
+  font-size: var(--text-13);
+  font-weight: var(--regular);
+  line-height: var(--leading-body);
+  border-radius: var(--s4);
+}
+.dropdown[data-kind='choice'] {
+  border-color: var(--choice-border);
+  box-shadow: var(--choice-shadow);
+}
+.dropdown[data-kind='choice'] .item {
+  min-height: var(--s29);
+  padding-inline: var(--s8);
+  color: var(--choice-text);
+}
+.item[data-current='true'] {
+  background: var(--choice-bg);
+}
+.item:hover:not(:disabled),
+.item[data-hovered]:not(:disabled) {
+  background: var(--tint);
+}
+.item:focus-visible {
+  outline: var(--s2) solid var(--ring);
+  outline-offset: calc(-1 * var(--s2));
+}
+.itemSection[data-position='left'] {
+  margin-right: var(--s8);
+}
+.itemSection[data-position='right'] {
+  margin-left: var(--s4);
+}
+.itemSection[data-position='right'] svg {
+  color: var(--accent);
+  width: var(--s14);
+  height: var(--s14);
+}
+@media (max-width: 48em) {
+  .item,
+  .dropdown[data-kind='choice'] .item {
+    min-height: var(--target);
+  }
+}

@@ -1,0 +1,221 @@
+.heading h1 {
+  line-height: var(--leading-week);
+  letter-spacing: var(--tracking-week);
+}
+.heading p {
+  margin-top: var(--s9);
+  color: var(--muted);
+}
+.heading > button {
+  min-width: var(--week-button-width);
+  border-radius: var(--s9);
+}
+.calendar {
+  min-width: 0;
+  border: var(--stroke);
+  border-radius: var(--s15);
+  overflow: hidden;
+}
+.calendar header,
+.undated header,
+.undated header button,
+.calendar header button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.calendar > header {
+  gap: var(--s12);
+  padding: var(--s17) var(--s19);
+  border-bottom: var(--stroke);
+  flex-wrap: wrap;
+}
+.calendar h2 {
+  font-size: var(--text-21);
+  line-height: var(--leading-calendar);
+  letter-spacing: var(--tracking-dialog);
+}
+.calendar h2 small {
+  font-weight: var(--regular);
+  font-size: var(--text-year);
+  color: var(--muted);
+  letter-spacing: var(--tracking-compact);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.day {
+  min-width: 0;
+  min-height: var(--s300);
+  padding: var(--s11) var(--s7) var(--s10);
+}
+.day:not(:last-child) {
+  border-right: var(--stroke);
+}
+.day:nth-last-child(-n + 2) {
+  background: var(--weekend);
+}
+.day[data-current='true'] {
+  background: var(--today);
+}
+.day[data-current='true'] h3 span:first-child {
+  color: var(--accent);
+}
+.day header {
+  align-items: flex-start;
+  padding: 0 var(--s4) var(--s9) var(--s6);
+}
+.day h3 span {
+  display: grid;
+  place-items: center;
+}
+.day h3 span:first-child {
+  font-size: var(--text-12);
+  font-weight: var(--medium);
+  letter-spacing: normal;
+  line-height: var(--s15);
+  margin-bottom: var(--s5);
+  justify-content: flex-start;
+  color: var(--muted);
+}
+.day h3 span:last-child {
+  font-size: var(--text-23);
+  width: var(--s30);
+  height: var(--s30);
+  line-height: var(--leading-tight);
+  font-weight: var(--medium);
+  letter-spacing: var(--tracking-title);
+  justify-content: start;
+  border-radius: var(--rounded);
+}
+.day[data-current='true'] h3 span:last-child {
+  font-size: var(--text-17);
+  background: var(--accent);
+  color: var(--white);
+  justify-content: center;
+  margin-left: calc(-1 * var(--s2));
+}
+.free {
+  padding: var(--s11) var(--s4);
+  color: var(--muted);
+  font-size: var(--text-11);
+}
+.day button[aria-label],
+.undated header button {
+  display: flex;
+  justify-content: center;
+  min-height: var(--s25);
+  min-width: var(--s25);
+  color: var(--secondary);
+  border-radius: var(--s6);
+  gap: var(--s6);
+}
+.day button[aria-label]:hover,
+.undated header button:hover {
+  background: var(--tint);
+}
+.day ul {
+  display: grid;
+  align-content: start;
+  gap: var(--s5);
+}
+.undated {
+  margin-top: var(--s21);
+  padding-bottom: var(--s12);
+  border-radius: var(--card-radius);
+}
+.undated header {
+  min-height: var(--s31);
+  margin-bottom: var(--s10);
+}
+.undated header button {
+  font-size: var(--text-12);
+  padding: var(--s4) var(--s8);
+}
+.undated h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  font-size: var(--text-17);
+}
+.undated h2 svg {
+  width: var(--s19);
+  height: var(--s19);
+}
+.undated li > button {
+  padding: var(--s12) var(--s13);
+  line-height: var(--leading-undated);
+}
+.undated li > button > span:first-child {
+  margin-bottom: var(--s6);
+}
+.undated ul {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(var(--s195), var(--undated-width)));
+  gap: var(--s9);
+}
+@media (max-width: 76em) {
+  .day {
+    padding-inline: var(--s4);
+  }
+  .day header {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 55em) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .day {
+    min-height: var(--s82);
+    padding: var(--s10);
+    display: grid;
+    grid-template-columns: var(--s65) 1fr;
+    gap: var(--s10);
+  }
+  .day:not(:last-child) {
+    border-right: 0;
+  }
+  .day + .day {
+    border-top: var(--stroke);
+  }
+  .day ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--s150), 100%), 1fr));
+  }
+  .day header {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    justify-content: center;
+    padding: 0;
+  }
+  .day h3 span:first-child {
+    justify-content: center;
+    padding: 0;
+  }
+  .day h3 span:last-child {
+    justify-content: center;
+  }
+  .day button[aria-label],
+  .undated header button {
+    min-height: var(--target);
+    min-width: var(--target);
+  }
+  .calendar > header {
+    gap: var(--s8);
+    padding: var(--s12);
+  }
+  .calendar h2 {
+    font-size: var(--text-17);
+  }
+  .undated ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--s165), 100%), 1fr));
+  }
+}
+@media (max-width: 32em) {
+  .heading > button {
+    min-width: var(--target);
+  }
+}

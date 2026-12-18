@@ -1,0 +1,122 @@
+.switcher,
+.switcher button,
+.lane header,
+.lane h2,
+.lane header button,
+.add {
+  display: flex;
+  align-items: center;
+}
+.switcher {
+  background: var(--lane);
+  border: var(--stroke);
+  border-radius: var(--s9);
+  padding: var(--s3);
+  gap: var(--s4);
+  width: fit-content;
+  margin-bottom: var(--s18);
+}
+.switcher[data-board='true'] {
+  margin: calc(-1 * var(--s2)) 0 var(--s14);
+}
+.switcher svg {
+  width: var(--s15);
+  height: var(--s15);
+}
+.switcher button {
+  color: var(--secondary);
+  border: var(--s1) solid transparent;
+  gap: var(--s6);
+  border-radius: var(--s6);
+  font-size: var(--text-12);
+  font-weight: var(--medium);
+  min-height: var(--s28);
+  padding: var(--s3) var(--s10);
+}
+.switcher button:hover,
+.lane header button:hover,
+.add:hover {
+  background: var(--tint);
+}
+.switcher button[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--card-shadow);
+  color: var(--ink);
+}
+.board {
+  display: grid;
+  width: 100%;
+  margin-left: calc(-1 * var(--s2));
+  grid-template-columns: repeat(5, minmax(var(--s200), 1fr));
+  gap: var(--s9);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: var(--s2) var(--s2) var(--s10);
+  scrollbar-width: thin;
+}
+.lane {
+  min-height: var(--board-height);
+  min-width: 0;
+  border: var(--stroke);
+  background: var(--lane);
+  border-radius: var(--s8);
+  padding: var(--s6) var(--s6) var(--s14);
+}
+.lane header {
+  min-height: var(--s37);
+  padding: var(--s1) var(--s1) var(--s8) var(--s4);
+  gap: var(--s5);
+}
+.lane h2 {
+  gap: var(--s6);
+  font-size: var(--text-13);
+  letter-spacing: var(--tracking-subtitle);
+  color: var(--lane-title);
+}
+.lane h2 span {
+  font-weight: var(--regular);
+  color: var(--secondary);
+  font-size: var(--text-12);
+}
+.lane header button {
+  margin-left: auto;
+  min-width: var(--s27);
+  height: var(--s27);
+  justify-content: center;
+  color: var(--secondary);
+  border-radius: var(--s5);
+}
+.lane ul {
+  display: grid;
+  gap: var(--s7);
+}
+.add {
+  justify-content: center;
+  width: 100%;
+  min-height: var(--s35);
+  gap: var(--s6);
+  font-size: var(--text-12);
+  color: var(--secondary);
+  background: var(--panel);
+  border: var(--stroke);
+  border-radius: var(--s6);
+}
+@media (max-width: 48em) {
+  .board {
+    scroll-snap-type: x proximity;
+    grid-template-columns: repeat(5, minmax(var(--mobile-lane-width), 1fr));
+  }
+  .lane {
+    scroll-snap-align: start;
+    min-height: var(--mobile-lane-height);
+  }
+  .lane header button,
+  .switcher button,
+  .add {
+    min-height: var(--target);
+  }
+  .lane header button {
+    min-width: var(--target);
+  }
+}
